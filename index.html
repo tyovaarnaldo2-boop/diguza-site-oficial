@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diguza Serviços | Marca forte. Sistema eficiente. Resultados reais.</title>
+  <meta name="description" content="Agência de marketing digital em Angola. Crescimento real para o seu negócio com branding, websites, tráfego pago e automação." />
+  <meta property="og:title" content="Diguza Serviços | Marketing Digital em Angola" />
+  <meta property="og:description" content="Marca forte. Sistema eficiente. Resultados reais." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:       #070B12;
+      --surface:  #0D1321;
+      --surface2: #111827;
+      --cyan:     #00C2FF;
+      --cyan-dim: rgba(0,194,255,0.12);
+      --orange:   #FF6B2B;
+      --gold:     #FFA500;
+      --text:     #E8EDF5;
+      --muted:    #7A8499;
+      --border:   rgba(255,255,255,0.07);
+      --radius:   14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a   { color: inherit; text-decoration: none; }
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 9999;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      opacity: .4;
+    }
+
+    /* UTILS */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
+    .tag {
+      display: inline-block;
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--cyan); margin-bottom: 14px;
+    }
+    .heading {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(32px, 4.5vw, 52px);
+      font-weight: 800; letter-spacing: -1.5px; line-height: 1.08;
+    }
+    .sub { color: var(--muted); font-size: 17px; font-weight: 300; margin-top: 14px; line-height: 1.7; }
+    .btn-main {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--cyan); color: #000;
+      font-weight: 700; font-size: 15px;
+      padding: 15px 30px; border-radius: 10px;
+      transition: background .2s, transform .2s, box-shadow .2s;
+      box-shadow: 0 0 30px rgba(0,194,255,.18);
+    }
+    .btn-main:hover { background: #29d4ff; transform: translateY(-2px); box-shadow: 0 0 44px rgba(0,194,255,.32); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: transparent; color: var(--text);
+      font-weight: 500; font-size: 15px;
+      padding: 15px 26px; border-radius: 10px;
+      border: 1px solid var(--border);
+      transition: border-color .2s, background .2s;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.04); }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ═══ NAV ═══ */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 18px 36px;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(7,11,18,.82);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -.5px; }
+    .nav-logo span { color: var(--cyan); }
+    .nav-links { display: flex; align-items: center; gap: 34px; list-style: none; }
+    .nav-links a { font-size: 14px; font-weight: 500; color: var(--muted); transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { background: var(--cyan) !important; color: #000 !important; font-weight: 700 !important; padding: 10px 22px; border-radius: 8px; font-size: 14px !important; transition: background .2s !important; }
+    .nav-cta:hover { background: #29d4ff !important; }
+    #ham { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    #ham span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; }
+
+    /* ═══ HERO ═══ */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 130px 28px 90px;
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; top: -10%; left: 50%; transform: translateX(-50%);
+      width: 900px; height: 700px;
+      background: radial-gradient(ellipse, rgba(0,194,255,.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    #hero::after {
+      content: ''; position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(0,194,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,194,255,.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 100%);
+      pointer-events: none; z-index: 0;
+    }
+    .hero-badge {
+      position: relative; z-index: 1;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--cyan-dim); border: 1px solid rgba(0,194,255,.25);
+      color: var(--cyan); font-size: 12px; font-weight: 600; letter-spacing: .5px;
+      padding: 7px 18px; border-radius: 100px; margin-bottom: 30px;
+      animation: fadeUp .7s ease both;
+    }
+    .hero-dot { width: 6px; height: 6px; background: var(--cyan); border-radius: 50%; animation: blink 2s infinite; }
+    #hero h1 {
+      position: relative; z-index: 1;
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(46px, 7.5vw, 96px);
+      font-weight: 800; line-height: 1.02; letter-spacing: -3px;
+      max-width: 950px; margin-bottom: 26px;
+      animation: fadeUp .7s .1s ease both;
+    }
+    #hero h1 em { font-style: normal; color: var(--cyan); }
+    #hero h1 .ho { color: var(--orange); }
+    .hero-sub {
+      position: relative; z-index: 1;
+      font-size: 18px; color: var(--muted); max-width: 560px;
+      font-weight: 300; margin-bottom: 48px;
+      animation: fadeUp .7s .2s ease both;
+    }
+    .hero-actions {
+      position: relative; z-index: 1;
+      display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+      animation: fadeUp .7s .3s ease both;
+    }
+    .scroll-hint {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      font-size: 11px; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase;
+      z-index: 1; animation: fadeUp .7s .6s ease both;
+    }
+    .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--muted), transparent); animation: scrollL 2s ease infinite; }
+
+    /* ═══ STATS ═══ */
+    #stats { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 40px 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat { text-align: center; padding: 16px 20px; border-right: 1px solid var(--border); }
+    .stat:last-child { border-right: none; }
+    .stat-num { font-family: 'Syne', sans-serif; font-size: 42px; font-weight: 800; color: var(--cyan); line-height: 1; margin-bottom: 4px; }
+    .stat-lbl { font-size: 13px; color: var(--muted); }
+
+    /* ═══ SERVIÇOS ═══ */
+    #servicos { padding: 110px 0; }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; gap: 24px; }
+    .sec-head-right { color: var(--muted); font-size: 15px; font-weight: 300; max-width: 340px; line-height: 1.7; }
+
+    .srv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .srv-card {
+      position: relative; border-radius: 18px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--surface);
+      transition: transform .35s, border-color .35s;
+    }
+    .srv-card:hover { transform: translateY(-6px); border-color: rgba(0,194,255,.3); }
+    .srv-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+      transform: scaleX(0); transform-origin: left; transition: transform .35s;
+    }
+    .srv-card:hover::after { transform: scaleX(1); }
+
+    .srv-img {
+      position: relative; width: 100%; height: 250px; overflow: hidden;
+    }
+    .srv-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(.72) saturate(.8);
+      transition: transform .6s ease;
+    }
+    .srv-card:hover .srv-img img { transform: scale(1.06); }
+    .srv-img::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 30%, rgba(13,19,33,.96) 100%);
+    }
+    .srv-badge {
+      position: absolute; top: 18px; left: 18px; z-index: 2;
+      background: rgba(0,0,0,.55); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.12);
+      color: var(--gold); font-size: 11px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 5px 13px; border-radius: 100px;
+    }
+    .srv-body { padding: 28px 32px 34px; }
+    .srv-body h3 { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 10px; }
+    .srv-body p { color: var(--muted); font-size: 14px; line-height: 1.75; margin-bottom: 20px; }
+    .srv-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .srv-tag { font-size: 12px; color: var(--cyan); background: var(--cyan-dim); border: 1px solid rgba(0,194,255,.18); padding: 4px 12px; border-radius: 100px; font-weight: 500; }
+
+    /* ═══ PROCESSO ═══ */
+    #processo { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 110px 0; }
+    .proc-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 80px; align-items: center; }
+    .passos { display: flex; flex-direction: column; margin-top: 44px; }
+    .passo { display: flex; gap: 22px; padding: 28px 0; border-bottom: 1px solid var(--border); }
+    .passo:first-child { padding-top: 0; }
+    .passo:last-child { border-bottom: none; }
+    .passo-n { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--cyan); min-width: 28px; padding-top: 3px; }
+    .passo-c h4 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .passo-c p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .proc-visual { position: relative; }
+    .proc-img { border-radius: 20px; overflow: hidden; border: 1px solid var(--border); }
+    .proc-img img { width: 100%; height: 480px; object-fit: cover; filter: brightness(.68) saturate(.75); }
+    .proc-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, transparent 40%, rgba(7,11,18,.7)); }
+    .proc-quote {
+      position: absolute; bottom: -24px; left: -28px; z-index: 2;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px 24px; max-width: 300px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.5);
+    }
+    .proc-quote p { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; line-height: 1.45; margin-bottom: 10px; }
+    .proc-quote span { font-size: 12px; color: var(--muted); }
+
+    /* ═══ POR QUÊ ═══ */
+    #porque { padding: 110px 0; }
+    .porque-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; margin-top: 56px; }
+    .porque-imgs { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 260px 180px; gap: 14px; }
+    .pimg { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+    .pimg img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.72) saturate(.8); transition: transform .5s, filter .5s; }
+    .pimg:hover img { transform: scale(1.05); filter: brightness(.82) saturate(.95); }
+    .pimg-tall { grid-row: 1 / 3; }
+    .pk-list { display: flex; flex-direction: column; gap: 18px; }
+    .pk-item {
+      display: flex; gap: 18px; align-items: flex-start;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px 24px;
+      transition: border-color .25s, transform .25s;
+    }
+    .pk-item:hover { border-color: rgba(0,194,255,.25); transform: translateX(4px); }
+    .pk-img { width: 44px; height: 44px; border-radius: 10px; overflow: hidden; flex-shrink: 0; }
+    .pk-img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.6) brightness(.8); }
+    .pk-item h4 { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .pk-item p { color: var(--muted); font-size: 13px; line-height: 1.65; }
+
+    /* ═══ CAPTAÇÃO ═══ */
+    #captacao { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 110px 0; }
+    .cap-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+    .cap-feats { display: flex; flex-direction: column; gap: 18px; margin-top: 40px; }
+    .cf { display: flex; align-items: center; gap: 14px; font-size: 14px; color: var(--muted); }
+    .cf-dot { width: 8px; height: 8px; background: var(--cyan); border-radius: 50%; flex-shrink: 0; }
+    .lead-form { background: var(--surface2); border: 1px solid var(--border); border-radius: 20px; padding: 42px 38px; }
+    .lead-form h3 { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 28px; }
+    .fg { margin-bottom: 16px; }
+    .fg label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .4px; margin-bottom: 7px; }
+    .fg input, .fg select, .fg textarea {
+      width: 100%; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 13px 15px; color: var(--text);
+      font-family: 'DM Sans', sans-serif; font-size: 14px; outline: none;
+      transition: border-color .2s; -webkit-appearance: none;
+    }
+    .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: rgba(0,194,255,.6); }
+    .fg select option { background: var(--surface2); }
+    .fg textarea { resize: vertical; min-height: 90px; }
+    .fg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-btn {
+      width: 100%; background: var(--cyan); color: #000;
+      font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 15px;
+      padding: 15px; border: none; border-radius: 10px; cursor: pointer;
+      margin-top: 6px; transition: background .2s, transform .2s;
+    }
+    .form-btn:hover { background: #29d4ff; transform: translateY(-1px); }
+    .form-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 12px; }
+
+    /* ═══ CONTACTO ═══ */
+    #contacto { padding: 110px 0; }
+    .con-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 56px; }
+    .con-left h3 { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 700; margin-bottom: 12px; }
+    .con-left > p { color: var(--muted); font-size: 15px; margin-bottom: 36px; line-height: 1.7; }
+    .ci { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+    .ci-icon { width: 46px; height: 46px; background: var(--cyan-dim); border: 1px solid rgba(0,194,255,.15); border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ci-icon svg { width: 20px; height: 20px; fill: var(--cyan); }
+    .ci-lbl { font-size: 11px; color: var(--muted); margin-bottom: 2px; letter-spacing: .3px; }
+    .ci-val { font-size: 15px; font-weight: 500; color: var(--text); transition: color .2s; }
+    a:hover .ci-val { color: var(--cyan); }
+    .soc-row { display: flex; gap: 10px; margin-top: 34px; flex-wrap: wrap; }
+    .soc-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 100px; border: 1px solid var(--border); font-size: 13px; color: var(--muted); transition: border-color .2s, color .2s, background .2s; }
+    .soc-btn svg { width: 15px; height: 15px; fill: currentColor; }
+    .soc-btn:hover { border-color: var(--cyan); color: var(--text); background: var(--cyan-dim); }
+    .con-visual { display: flex; flex-direction: column; gap: 18px; }
+    .con-img { border-radius: 18px; overflow: hidden; border: 1px solid var(--border); height: 240px; position: relative; }
+    .con-img img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.5) saturate(.6); }
+    .con-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(7,11,18,.8), transparent 50%); }
+    .con-img-label { position: absolute; bottom: 18px; left: 18px; z-index: 1; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; }
+    .con-img-label span { color: var(--muted); font-size: 12px; font-family: 'DM Sans', sans-serif; font-weight: 300; }
+    .wap-block { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .wap-block p { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; }
+    .wap-block span { font-size: 13px; color: var(--muted); display: block; margin-top: 2px; font-family: 'DM Sans', sans-serif; font-weight: 300; }
+
+    /* ═══ FOOTER ═══ */
+    footer { background: var(--surface); border-top: 1px solid var(--border); }
+    .foot-main { padding: 64px 0 48px; display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; }
+    .foot-brand p { color: var(--muted); font-size: 13px; line-height: 1.75; margin-top: 12px; max-width: 260px; }
+    .foot-col h5 { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+    .foot-col a { display: block; font-size: 14px; color: var(--muted); margin-bottom: 10px; transition: color .2s; }
+    .foot-col a:hover { color: var(--text); }
+    .foot-bottom { border-top: 1px solid var(--border); padding: 22px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .foot-bottom p { font-size: 13px; color: var(--muted); }
+    .foot-bottom a { color: var(--cyan); }
+    .foot-bottom a:hover { opacity: .75; }
+
+    /* ═══ WHATSAPP FLOAT ═══ */
+    #waf { position: fixed; bottom: 28px; right: 28px; z-index: 900; }
+    #waf a { display: flex; align-items: center; gap: 10px; background: #25D366; color: #fff; font-weight: 700; font-size: 14px; padding: 14px 22px; border-radius: 100px; box-shadow: 0 8px 32px rgba(37,211,102,.35); transition: transform .25s, box-shadow .25s; }
+    #waf a:hover { transform: translateY(-3px); box-shadow: 0 14px 44px rgba(37,211,102,.45); }
+    #waf svg { width: 22px; height: 22px; fill: #fff; flex-shrink: 0; }
+
+    /* ═══ KEYFRAMES ═══ */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+    @keyframes scrollL { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform: scaleY(1); transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+    /* ═══ RESPONSIVE ═══ */
+    @media (max-width: 900px) {
+      #navbar { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--border); padding: 24px 20px; gap: 22px; }
+      #ham { display: flex; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat:nth-child(odd) { border-right: 1px solid var(--border); }
+      .stat:last-child, .stat:nth-last-child(2) { border-bottom: none; }
+      .sec-head { flex-direction: column; align-items: flex-start; }
+      .srv-grid { grid-template-columns: 1fr; }
+      .proc-layout { grid-template-columns: 1fr; gap: 40px; }
+      .proc-visual { display: none; }
+      .porque-layout { grid-template-columns: 1fr; }
+      .porque-imgs { display: none; }
+      .cap-layout { grid-template-columns: 1fr; }
+      .fg-row { grid-template-columns: 1fr; }
+      .lead-form { padding: 28px 20px; }
+      .con-layout { grid-template-columns: 1fr; }
+      .foot-main { grid-template-columns: 1fr 1fr; }
+      .foot-bottom { flex-direction: column; align-items: flex-start; }
+      #waf a span { display: none; }
+      #waf a { padding: 14px; border-radius: 50%; }
+    }
+    @media (max-width: 560px) {
+      .foot-main { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; align-items: center; }
+      .wap-block { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Diguza<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#processo">Como funciona</a></li>
+    <li><a href="#porque">Por que nós</a></li>
+    <li><a href="#captacao">Proposta</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="https://wa.me/244945031030?text=Olá%2C%20vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20os%20serviços%20da%20Diguza!" class="nav-cta" target="_blank" rel="noopener">Falar connosco</a></li>
+  </ul>
+  <button id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge"><span class="hero-dot"></span>Agência digital · Lubango, Angola</div>
+  <h1>Marca forte.<br><em>Sistema eficiente.</em><br><span class="ho">Resultados reais.</span></h1>
+  <p class="hero-sub">Transformamos negócios angolanos em marcas que vendem, escalam e dominam o digital — com estratégia, criatividade e sistemas que funcionam.</p>
+  <div class="hero-actions">
+    <a href="https://wa.me/244945031030?text=Olá%2C%20vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20os%20serviços%20da%20Diguza!" class="btn-main" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.526 5.847L.057 23.882l6.194-1.623A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.947 0-3.77-.524-5.337-1.438l-.383-.227-3.676.964.98-3.584-.249-.393A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Falar no WhatsApp
+    </a>
+    <a href="#captacao" class="btn-ghost">Solicitar proposta →</a>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div>Scroll</div>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-lbl">Foco no mercado angolano</div></div>
+      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Sistemas de crescimento</div></div>
+      <div class="stat"><div class="stat-num">3–6</div><div class="stat-lbl">Meses para resultados reais</div></div>
+      <div class="stat"><div class="stat-num">1</div><div class="stat-lbl">Parceiro. Tudo integrado</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <div class="tag">O que fazemos</div>
+        <h2 class="heading">Sistemas que<br>geram resultados</h2>
+      </div>
+      <p class="sec-head-right">Não vendemos posts. Construímos sistemas de crescimento que trabalham para o seu negócio 24 horas por dia.</p>
+    </div>
+    <div class="srv-grid">
+      <div class="srv-card reveal">
+        <div class="srv-img">
+          <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800&q=80&auto=format&fit=crop" alt="Branding e Identidade Visual" loading="lazy"/>
+          <span class="srv-badge">Branding</span>
+        </div>
+        <div class="srv-body">
+          <h3>Branding & Identidade Visual</h3>
+          <p>A sua marca precisa de falar antes de você abrir a boca. Construímos identidades visuais e posicionamentos que criam autoridade e confiança imediata no mercado angolano.</p>
+          <div class="srv-tags">
+            <span class="srv-tag">Identidade visual</span>
+            <span class="srv-tag">Posicionamento</span>
+            <span class="srv-tag">Manual de marca</span>
+            <span class="srv-tag">Fotografia</span>
+          </div>
+        </div>
+      </div>
+      <div class="srv-card reveal">
+        <div class="srv-img">
+          <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80&auto=format&fit=crop" alt="Criação de Websites" loading="lazy"/>
+          <span class="srv-badge">Websites</span>
+        </div>
+        <div class="srv-body">
+          <h3>Websites & Funis de Captação</h3>
+          <p>Sites que não são apenas bonitos — são máquinas de converter visitantes em leads e clientes, com automação integrada e optimizados para o consumidor angolano.</p>
+          <div class="srv-tags">
+            <span class="srv-tag">Landing pages</span>
+            <span class="srv-tag">Sites institucionais</span>
+            <span class="srv-tag">Funis de venda</span>
+            <span class="srv-tag">Integração WhatsApp</span>
+          </div>
+        </div>
+      </div>
+      <div class="srv-card reveal">
+        <div class="srv-img">
+          <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800&q=80&auto=format&fit=crop" alt="Tráfego Pago" loading="lazy"/>
+          <span class="srv-badge">Tráfego Pago</span>
+        </div>
+        <div class="srv-body">
+          <h3>Tráfego Pago & Anúncios</h3>
+          <p>Campanhas estratégicas no Facebook, Instagram e Google que trazem clientes qualificados com o menor custo possível. Cada kz investido, controlado e optimizado.</p>
+          <div class="srv-tags">
+            <span class="srv-tag">Meta Ads</span>
+            <span class="srv-tag">Google Ads</span>
+            <span class="srv-tag">Segmentação avançada</span>
+            <span class="srv-tag">Relatórios mensais</span>
+          </div>
+        </div>
+      </div>
+      <div class="srv-card reveal">
+        <div class="srv-img">
+          <img src="https://images.unsplash.com/photo-1432888622747-4eb9a8f2f795?w=800&q=80&auto=format&fit=crop" alt="Automação e Gestão de Redes" loading="lazy"/>
+          <span class="srv-badge">Automação</span>
+        </div>
+        <div class="srv-body">
+          <h3>Automação & Redes Sociais</h3>
+          <p>Sistemas automáticos que capturam leads, respondem clientes e nutrem relacionamentos — enquanto você foca no que realmente importa: o seu negócio.</p>
+          <div class="srv-tags">
+            <span class="srv-tag">Gestão de redes</span>
+            <span class="srv-tag">Calendário editorial</span>
+            <span class="srv-tag">Automação de respostas</span>
+            <span class="srv-tag">CRM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section id="processo">
+  <div class="container">
+    <div class="proc-layout">
+      <div>
+        <div class="tag reveal">Processo</div>
+        <h2 class="heading reveal">Como<br>trabalhamos</h2>
+        <div class="passos">
+          <div class="passo reveal"><span class="passo-n">01</span><div class="passo-c"><h4>Diagnóstico</h4><p>Analisamos o seu negócio, mercado e concorrência para identificar as maiores oportunidades de crescimento no contexto angolano.</p></div></div>
+          <div class="passo reveal"><span class="passo-n">02</span><div class="passo-c"><h4>Estratégia</h4><p>Criamos um plano personalizado com metas claras, canais certos e sistemas adaptados à realidade e orçamento do seu negócio.</p></div></div>
+          <div class="passo reveal"><span class="passo-n">03</span><div class="passo-c"><h4>Execução</h4><p>Implementamos tudo com qualidade e rigor — do conteúdo às campanhas pagas, do site aos funis de venda automatizados.</p></div></div>
+          <div class="passo reveal"><span class="passo-n">04</span><div class="passo-c"><h4>Resultados & Relatórios</h4><p>Medimos, optimizamos e reportamos mensalmente. Você sempre sabe o que acontece e o retorno do seu investimento.</p></div></div>
+        </div>
+      </div>
+      <div class="proc-visual reveal">
+        <div class="proc-img">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80&auto=format&fit=crop" alt="Equipa Diguza" loading="lazy"/>
+        </div>
+        <div class="proc-quote">
+          <p>"Lealdade é uma via de mão dupla — deixar as coisas melhores do que as encontrei."</p>
+          <span>Arnaldo Teles · CEO, Diguza Serviços</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÊ DIGUZA -->
+<section id="porque">
+  <div class="container">
+    <div class="tag reveal">Diferenciais</div>
+    <h2 class="heading reveal">Por que a Diguza?</h2>
+    <div class="porque-layout">
+      <div class="porque-imgs reveal">
+        <div class="pimg pimg-tall"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&q=80&auto=format&fit=crop" alt="Equipa criativa" loading="lazy"/></div>
+        <div class="pimg"><img src="https://images.unsplash.com/photo-1565728744382-61accd4aa148?w=600&q=80&auto=format&fit=crop" alt="Estratégia digital" loading="lazy"/></div>
+        <div class="pimg"><img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=600&q=80&auto=format&fit=crop" alt="Análise de dados" loading="lazy"/></div>
+      </div>
+      <div class="pk-list">
+        <div class="pk-item reveal">
+          <div class="pk-img"><img src="https://images.unsplash.com/photo-1508385082359-f38ae991e8f2?w=80&q=80&auto=format&fit=crop" alt="Angola"/></div>
+          <div><h4>Conhecemos o mercado angolano</h4><p>Estratégias criadas para a realidade de Angola — comportamento do consumidor, plataformas mais usadas e sazonalidades locais.</p></div>
+        </div>
+        <div class="pk-item reveal">
+          <div class="pk-img"><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=80&q=80&auto=format&fit=crop" alt="Equipa integrada"/></div>
+          <div><h4>Tudo integrado num único parceiro</h4><p>Branding, site, redes sociais, tráfego pago e automação. Uma equipa, uma visão, zero dispersão de fornecedores.</p></div>
+        </div>
+        <div class="pk-item reveal">
+          <div class="pk-img"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=80&q=80&auto=format&fit=crop" alt="Resultados"/></div>
+          <div><h4>Orientados a resultados reais</h4><p>Não medimos sucesso em curtidas. Medimos em leads gerados, vendas fechadas e crescimento do seu negócio.</p></div>
+        </div>
+        <div class="pk-item reveal">
+          <div class="pk-img"><img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=80&q=80&auto=format&fit=crop" alt="Transparência"/></div>
+          <div><h4>Transparência total</h4><p>Relatórios mensais claros, comunicação directa e acesso completo a tudo que fazemos para o seu negócio.</p></div>
+        </div>
+        <a href="#captacao" class="btn-main" style="justify-content:center;margin-top:8px;">Quero crescer com a Diguza →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPTAÇÃO -->
+<section id="captacao">
+  <div class="container">
+    <div class="cap-layout">
+      <div>
+        <div class="tag reveal">Proposta gratuita</div>
+        <h2 class="heading reveal">Comece<br>hoje mesmo</h2>
+        <p class="sub reveal">Preencha o formulário e entraremos em contacto em menos de 24 horas com uma proposta personalizada para o seu negócio.</p>
+        <div class="cap-feats reveal">
+          <div class="cf"><span class="cf-dot"></span>Diagnóstico gratuito do seu negócio</div>
+          <div class="cf"><span class="cf-dot"></span>Proposta personalizada sem compromisso</div>
+          <div class="cf"><span class="cf-dot"></span>Estratégia adaptada ao mercado angolano</div>
+          <div class="cf"><span class="cf-dot"></span>Resposta em menos de 24 horas</div>
+          <div class="cf"><span class="cf-dot"></span>Contratos de 3 a 6 meses com resultados reais</div>
+        </div>
+      </div>
+      <div class="lead-form reveal">
+        <h3>Solicitar proposta</h3>
+        <div class="fg-row">
+          <div class="fg"><label>Nome completo *</label><input type="text" id="f-nome" placeholder="O seu nome"/></div>
+          <div class="fg"><label>WhatsApp / Telefone *</label><input type="tel" id="f-tel" placeholder="+244 9XX XXX XXX"/></div>
+        </div>
+        <div class="fg"><label>Nome do negócio *</label><input type="text" id="f-negocio" placeholder="Ex: Restaurante Sabor Angolano"/></div>
+        <div class="fg">
+          <label>Sector de actividade</label>
+          <select id="f-sector">
+            <option value="">Selecione o sector</option>
+            <option>Restauração & Alimentação</option>
+            <option>Comércio & Retalho</option>
+            <option>Saúde & Bem-estar</option>
+            <option>Imobiliário & Construção</option>
+            <option>Educação & Formação</option>
+            <option>Beleza & Estética</option>
+            <option>Tecnologia & Serviços</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Serviço de interesse</label>
+          <select id="f-servico">
+            <option value="">Selecione um serviço</option>
+            <option>Branding & Identidade Visual</option>
+            <option>Website / Landing Page</option>
+            <option>Gestão de Redes Sociais</option>
+            <option>Tráfego Pago (Anúncios)</option>
+            <option>Pacote completo (tudo integrado)</option>
+            <option>Não sei — quero orientação</option>
+          </select>
+        </div>
+        <div class="fg"><label>Descreva brevemente o seu negócio</label><textarea id="f-desc" placeholder="Ex: Tenho um restaurante em Lubango e quero atrair mais clientes pelas redes sociais..."></textarea></div>
+        <button class="form-btn" onclick="enviarLead()">Solicitar proposta gratuita →</button>
+        <p class="form-note">🔒 Dados confidenciais. Sem spam, sem compromisso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="container">
+    <div class="tag reveal">Fale connosco</div>
+    <h2 class="heading reveal">Contacto directo</h2>
+    <div class="con-layout">
+      <div class="con-left reveal">
+        <h3>Estamos em Lubango,<br>prontos para si.</h3>
+        <p>Prefere falar directamente? Escolha o canal mais conveniente. Respondemos rapidamente — sem burocracia.</p>
+        <a href="https://wa.me/244945031030" target="_blank" rel="noopener">
+          <div class="ci">
+            <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.526 5.847L.057 23.882l6.194-1.623A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.947 0-3.77-.524-5.337-1.438l-.383-.227-3.676.964.98-3.584-.249-.393A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg></div>
+            <div><div class="ci-lbl">WhatsApp / Telefone</div><div class="ci-val">+244 945 031 030</div></div>
+          </div>
+        </a>
+        <a href="mailto:diguzaservicos@gmail.com">
+          <div class="ci">
+            <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+            <div><div class="ci-lbl">Email</div><div class="ci-val">diguzaservicos@gmail.com</div></div>
+          </div>
+        </a>
+        <div class="ci">
+          <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+          <div><div class="ci-lbl">Localização</div><div class="ci-val">Lubango, Huíla — Angola</div></div>
+        </div>
+        <div class="ci">
+          <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg></div>
+          <div><div class="ci-lbl">Horário de atendimento</div><div class="ci-val">Segunda a Sexta · 08h – 18h</div></div>
+        </div>
+        <div class="soc-row">
+          <a href="https://instagram.com/diguza.servicos" class="soc-btn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>Diguza Serviços</a>
+          <a href="https://github.com/diguza-servicos" class="soc-btn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>GitHub</a>
+          <a href="https://facebook.com/diguza.servicos" class="soc-btn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook</a>
+        </div>
+      </div>
+      <div class="con-visual reveal">
+        <div class="con-img">
+          <img src="https://images.unsplash.com/photo-1588345921523-c2dcdb7f1dcd?w=800&q=80&auto=format&fit=crop" alt="Lubango Angola" loading="lazy"/>
+          <div class="con-img-label">Lubango, Huíla<br><span>Angola · África Austral</span></div>
+        </div>
+        <div class="wap-block">
+          <div><p>Prefere falar agora?</p><span>Clique e inicie a conversa no WhatsApp</span></div>
+          <a href="https://wa.me/244945031030?text=Olá%2C%20quero%20falar%20com%20a%20Diguza!" class="btn-main" target="_blank" rel="noopener" style="white-space:nowrap;flex-shrink:0;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.526 5.847L.057 23.882l6.194-1.623A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.947 0-3.77-.524-5.337-1.438l-.383-.227-3.676.964.98-3.584-.249-.393A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Falar agora
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-main">
+      <div class="foot-brand">
+        <span class="nav-logo">Diguza<span style="color:var(--cyan)">.</span></span>
+        <p>Sistemas de crescimento digital para negócios angolanos. Marca forte. Sistema eficiente. Resultados reais.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Serviços</h5>
+        <a href="#servicos">Branding</a>
+        <a href="#servicos">Websites</a>
+        <a href="#servicos">Tráfego Pago</a>
+        <a href="#servicos">Automação</a>
+      </div>
+      <div class="foot-col">
+        <h5>Empresa</h5>
+        <a href="#processo">Como funciona</a>
+        <a href="#porque">Por que nós</a>
+        <a href="#captacao">Proposta gratuita</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <div class="foot-col">
+        <h5>Contacto</h5>
+        <a href="https://wa.me/244945031030" target="_blank" rel="noopener">+244 945 031 030</a>
+        <a href="mailto:diguzaservicos@gmail.com">diguzaservicos@gmail.com</a>
+        <a href="https://instagram.com/diguza.servicos" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://github.com/diguza-servicos" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2025 Diguza Serviços · Todos os direitos reservados.</p>
+      <p>Feito com precisão em Lubango, Angola · <a href="https://github.com/diguza-servicos/diguza-site" target="_blank" rel="noopener">Ver no GitHub</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<div id="waf">
+  <a href="https://wa.me/244945031030?text=Olá%2C%20vim%20pelo%20site%20da%20Diguza%20e%20quero%20saber%20mais!" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.526 5.847L.057 23.882l6.194-1.623A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.947 0-3.77-.524-5.337-1.438l-.383-.227-3.676.964.98-3.584-.249-.393A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+    <span>Falar no WhatsApp</span>
+  </a>
+</div>
+
+<script>
+  // Hamburger
+  const ham = document.getElementById('ham');
+  const nav = document.getElementById('navLinks');
+  ham.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 0.07 + 's';
+    io.observe(el);
+  });
+
+  // Lead form → WhatsApp
+  function enviarLead() {
+    const nome    = document.getElementById('f-nome').value.trim();
+    const tel     = document.getElementById('f-tel').value.trim();
+    const negocio = document.getElementById('f-negocio').value.trim();
+    const sector  = document.getElementById('f-sector').value;
+    const servico = document.getElementById('f-servico').value;
+    const desc    = document.getElementById('f-desc').value.trim();
+    if (!nome || !tel || !negocio) {
+      alert('Por favor, preencha os campos obrigatórios: Nome, Telefone e Nome do negócio.');
+      return;
+    }
+    const msg = encodeURIComponent(
+      `Olá Diguza! 👋\n\n` +
+      `*Nome:* ${nome}\n*Telefone:* ${tel}\n*Negócio:* ${negocio}\n` +
+      (sector  ? `*Sector:* ${sector}\n`  : '') +
+      (servico ? `*Serviço:* ${servico}\n` : '') +
+      (desc    ? `*Descrição:* ${desc}\n`  : '') +
+      `\nVim pelo site e gostaria de receber uma proposta gratuita.`
+    );
+    window.open(`https://wa.me/244945031030?text=${msg}`, '_blank');
+  }
+</script>
+</body>
+</html>
